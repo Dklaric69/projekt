@@ -1,93 +1,156 @@
 body {
     margin: 0;
-    font-family: Arial;
-    background: black;
-    color: white;
+    font-family: 'Segoe UI', Trebuchet MS, sans-serif;
+    background: #0a0e27;
+    color: #e0e0e0;
+    line-height: 1.6;
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 20px 40px;
-    background: #111;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #00d4ff, #0099ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
 }
 
 .navbar a {
-    color: white;
-    margin-left: 20px;
+    color: #b0b8d4;
     text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #00d4ff, #0099ff);
+    transition: width 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #00d4ff;
+}
+
+.navbar a:hover::after {
+    width: 100%;
 }
 
 .hero {
     height: 80vh;
-    background: #222;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .overlay {
     position: absolute;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.5);
+    background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.1), rgba(0, 0, 0, 0.6));
 }
 
 .naslovna {
-    position: relative; /* ostaje u normalnom tijeku dokumenta */
-    margin: 0 auto 24px; /* počinje od vrha stranice, razmak ispod kako ne bi prekrivala sljedeće elemente */
+    position: relative;
+    z-index: 10;
     width: 90%;
     max-width: 1100px;
-    min-height: 40vh; /* veća, responsivna visina da ne bude premala i da gura grid dolje */
-    height: auto;
-    box-sizing: border-box;
-    overflow: hidden; /* sprječava iskačući sadržaj */
-    border-radius: 6px;
-    z-index: 0; /* osigurava da naslovna ne leži iznad link-slika */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.naslovna:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 80px rgba(0, 212, 255, 0.3);
 }
 
 .naslovna img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover; /* popuni okvir bez iskrivljenja */
-    border-radius: 6px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
 }
 
 /* grid stavlja slike/linkove ispod naslovne */
 .grid {
     display: flex;
-    gap: 16px;
+    gap: 24px;
     justify-content: space-between;
     align-items: stretch;
-    padding: 20px;
+    padding: 60px 40px;
     flex-wrap: wrap;
-    margin-top: 12px; /* dodatni razmak ispod naslovne */
-    clear: both; /* osigurava da stoji ispod eventualnih floated elemenata */
+    background: linear-gradient(180deg, #0a0e27 0%, #0f1432 100%);
 }
 
 .grid-item {
     display: block;
     text-decoration: none;
     color: inherit;
-    flex: 1 1 calc(33.333% - 16px);
-    max-width: calc(33.333% - 16px);
+    flex: 1 1 calc(33.333% - 24px);
+    max-width: calc(33.333% - 24px);
     box-sizing: border-box;
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
-    background: #fff;
+    background: linear-gradient(135deg, #1a1f3a 0%, #151b2f 100%);
     text-align: center;
     z-index: 1;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+.grid-item:hover {
+    transform: translateY(-12px);
+    border-color: rgba(0, 212, 255, 0.4);
+    box-shadow: 0 20px 50px rgba(0, 212, 255, 0.15);
 }
 
 .grid-item img {
     display: block;
     width: 100%;
-    height: 200px;
+    height: 250px;
     object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.grid-item:hover img {
+    transform: scale(1.05);
 }
 
 .grid-item h2 {
-    margin: 10px 0 16px;
-    font-size: 1.1rem;
+    margin: 20px 0 16px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #00d4ff;
 }
 
 /* prilagodbe za manje ekrane */
@@ -131,19 +194,19 @@ body {
     Ukloni dodatni '}' koji se nalazi odmah nakon placeholdera u datoteci. */
 
 .products {
-     display: flex;
-     gap: 20px;
+     display: flex; /* koristi flexbox za raspored proizvoda */
+     gap: 20px; /* razmak izmedu porizvoda */
      padding: 20px;
-     flex-wrap: wrap;
-     justify-content: flex-start;
-     align-items: stretch;
+     flex-wrap: wrap; /* omogućava prelamanje proizvoda u novi red */
+     justify-content: flex-start; /* poravnanje proizvoda s lijeva na desno */
+     align-items: stretch;  /* osigurava da svi proizvodi imaju istu visinu unutar reda */
 }
 
 .product {
      background: linear-gradient(180deg, #111 0%, #1b1b1b 100%);
      color: #fff;
      padding: 16px;
-     flex: 1 1 220px;
+     flex: 1 1 220px;  /* osnovna širina proizvoda */
      min-width: 220px;
      max-width: 320px;
      box-sizing: border-box;
@@ -224,4 +287,23 @@ body {
     .navbar {
         padding: 12px 16px;
     }
+}
+.page {
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 100%);
+    min-height: 100vh;
+}
+
+footer {
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid rgba(0, 212, 255, 0.1);
+    color: #b0b8d4;
+    font-size: 0.95rem;
+    margin-top: 60px;
+}
+
+footer p {
+    margin: 0;
+    font-weight: 500;
 }
