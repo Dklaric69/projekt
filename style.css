@@ -1,7 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: 'Segoe UI', Trebuchet MS, sans-serif;
-    background: #0a0e27;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #0f1432 50%, #1a1a2e 100%);
     color: #e0e0e0;
     line-height: 1.6;
 }
@@ -10,27 +18,43 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 40px;
-    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    padding: 16px 60px;
+    background: linear-gradient(135deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 212, 255, 0.1);
     position: sticky;
     top: 0;
     z-index: 1000;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.1);
 }
+.page {
+        background-image: image-set(
+            url('https://wallpaperaccess.com/full/321619.jpg') 1x,
+            url('https://wallpaperaccess.com/full/321619.jpg') 2x
+        );
+    }
 
 .logo {
     font-size: 1.8rem;
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-weight: 800;
+    letter-spacing: 3px;
     background: linear-gradient(135deg, #00d4ff, #0099ff);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
 }
 
 .navbar nav {
     display: flex;
-    gap: 30px;
+    gap: 40px;
+    align-items: center;
 }
 
 .navbar a {
@@ -40,17 +64,19 @@ body {
     font-size: 0.95rem;
     position: relative;
     transition: color 0.3s ease;
+    letter-spacing: 0.5px;
 }
 
 .navbar a::after {
     content: '';
     position: absolute;
-    bottom: -5px;
+    bottom: -8px;
     left: 0;
     width: 0;
     height: 2px;
     background: linear-gradient(90deg, #00d4ff, #0099ff);
     transition: width 0.3s ease;
+    border-radius: 1px;
 }
 
 .navbar a:hover {
@@ -62,35 +88,65 @@ body {
 }
 
 .hero {
-    height: 80vh;
+    height: 85vh;
     background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 153, 255, 0.1) 0%, transparent 70%);
+    bottom: -50px;
+    left: -50px;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
 }
 
 .overlay {
     position: absolute;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.1), rgba(0, 0, 0, 0.6));
+    background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.08), rgba(0, 0, 0, 0.5));
 }
 
 .naslovna {
     position: relative;
     z-index: 10;
     width: 90%;
-    max-width: 1100px;
-    border-radius: 12px;
+    max-width: 1200px;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 30px 80px rgba(0, 212, 255, 0.2);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(0, 212, 255, 0.2);
 }
 
 .naslovna:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 30px 80px rgba(0, 212, 255, 0.3);
+    transform: translateY(-15px);
+    box-shadow: 0 40px 120px rgba(0, 212, 255, 0.3);
+    border-color: rgba(0, 212, 255, 0.4);
 }
 
 .naslovna img {
@@ -98,59 +154,80 @@ body {
     width: 100%;
     height: 400px;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 16px;
 }
 
 /* grid stavlja slike/linkove ispod naslovne */
 .grid {
-    display: flex;
-    gap: 24px;
-    justify-content: space-between;
-    align-items: stretch;
-    padding: 60px 40px;
-    flex-wrap: wrap;
-    background: linear-gradient(180deg, #0a0e27 0%, #0f1432 100%);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    padding: 80px 60px;
+    background: linear-gradient(180deg, #0a0e27 0%, #0f1432 50%, #1a1a2e 100%);
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
 }
 
 .grid-item {
     display: block;
     text-decoration: none;
     color: inherit;
-    flex: 1 1 calc(33.333% - 24px);
-    max-width: calc(33.333% - 24px);
-    box-sizing: border-box;
-    border-radius: 12px;
+    border-radius: 16px;
     overflow: hidden;
-    background: linear-gradient(135deg, #1a1f3a 0%, #151b2f 100%);
+    background: linear-gradient(135deg, rgba(26, 31, 58, 0.6) 0%, rgba(21, 27, 47, 0.6) 100%);
     text-align: center;
-    z-index: 1;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(0, 212, 255, 0.1);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1.5px solid rgba(0, 212, 255, 0.15);
+    position: relative;
+    backdrop-filter: blur(5px);
+}
+
+.grid-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    z-index: 2;
 }
 
 .grid-item:hover {
-    transform: translateY(-12px);
-    border-color: rgba(0, 212, 255, 0.4);
-    box-shadow: 0 20px 50px rgba(0, 212, 255, 0.15);
+    transform: translateY(-16px) scale(1.02);
+    border-color: rgba(0, 212, 255, 0.5);
+    box-shadow: 0 25px 70px rgba(0, 212, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, rgba(26, 31, 58, 0.8) 0%, rgba(21, 27, 47, 0.8) 100%);
+}
+
+.grid-item:hover::before {
+    opacity: 1;
 }
 
 .grid-item img {
     display: block;
     width: 100%;
-    height: 250px;
+    height: 280px;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 0.35s ease;
 }
 
 .grid-item:hover img {
-    transform: scale(1.05);
+    transform: scale(1.08);
 }
 
 .grid-item h2 {
-    margin: 20px 0 16px;
-    font-size: 1.4rem;
-    font-weight: 600;
+    margin: 28px 0 0;
+    padding: 0 20px 28px;
+    font-size: 1.5rem;
+    font-weight: 700;
     color: #00d4ff;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    z-index: 3;
 }
 
 /* prilagodbe za manje ekrane */
@@ -203,63 +280,127 @@ body {
 }
 
 .product {
-     background: linear-gradient(180deg, #111 0%, #1b1b1b 100%);
+     background: linear-gradient(135deg, rgba(30, 30, 40, 0.9) 0%, rgba(20, 20, 30, 0.9) 100%);
      color: #fff;
-     padding: 16px;
-     flex: 1 1 220px;  /* osnovna širina proizvoda */
+     padding: 18px;
+     flex: 1 1 240px;
      min-width: 220px;
      max-width: 320px;
      box-sizing: border-box;
-     border-radius: 8px;
+     border-radius: 12px;
      display: flex;
      flex-direction: column;
      gap: 12px;
      overflow: hidden;
-     border: 1px solid rgba(255,255,255,0.04);
-     transition: transform .18s ease, box-shadow .18s ease;
+     border: 1.5px solid rgba(0, 212, 255, 0.15);
+     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+     position: relative;
+     backdrop-filter: blur(5px);
+}
+
+.product::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00d4ff, #0099ff);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product::after {
+    content: 'NEW';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, #00d4ff, #0099ff);
+    color: #000;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+    z-index: 10;
 }
 
 .product img {
      width: 100%;
      height: 160px;
      object-fit: cover;
-     border-radius: 6px;
+     border-radius: 8px;
      display: block;
+     transition: transform 0.3s ease, filter 0.3s ease;
 }
 
 .product h3 {
      margin: 0;
-     font-size: 1rem;
+     font-size: 1.05rem;
      color: #fff;
+     font-family: 'Poppins', sans-serif;
+     font-weight: 600;
+     line-height: 1.3;
 }
 
 .product p {
      margin: 0;
-     color: #dcdcdc;
-     font-size: .95rem;
+     color: #b0b8d4;
+     font-size: 0.9rem;
      flex: 1 0 auto;
 }
 
 .product .price {
      font-weight: 700;
      color: #6ee7b7;
+     font-size: 1.1rem;
+     font-family: 'Poppins', sans-serif;
 }
 
 .product .cta {
      display: inline-block;
      margin-top: 8px;
-     padding: 8px 12px;
-     background: #0a84ff;
-     color: #fff;
-     border-radius: 6px;
+     padding: 10px 16px;
+     background: linear-gradient(135deg, #00d4ff, #0099ff);
+     color: #000;
+     border-radius: 8px;
      text-decoration: none;
+     font-weight: 600;
+     font-size: 0.9rem;
+     transition: all 0.3s ease;
+     border: none;
+     cursor: pointer;
+     font-family: 'Poppins', sans-serif;
+}
+
+.product .cta:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 8px 24px rgba(0, 212, 255, 0.3);
 }
 
 /* hover / fokus - blagi "podizanje" kartice */
 .product:hover,
 .product:focus-within {
-     transform: translateY(-6px);
-     box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+     transform: translateY(-10px);
+     box-shadow: 0 20px 50px rgba(0, 212, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+     border-color: rgba(0, 212, 255, 0.4);
+     background: linear-gradient(135deg, rgba(40, 40, 55, 0.95) 0%, rgba(25, 25, 40, 0.95) 100%);
+}
+
+.product:hover::before {
+    opacity: 1;
+}
+
+.product:hover::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.product:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.1);
 }
 
 /* responsivno: 2 stupca pa 1 stupac na malim ekranima */
@@ -271,7 +412,45 @@ body {
 }
 
 .page {
-    padding: 40px;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 100%);
+    min-height: calc(100vh - 150px);
+    padding: 60px 60px 60px;
+}
+
+.page h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+    background: linear-gradient(135deg, #00d4ff, #0099ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+}
+
+/* Smanjeni placeholder i responsivno skaliranje slika */
+.placeholder {
+    height: 120px;        
+    max-height: 120px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(0, 153, 255, 0.05));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;     
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+/* Ako u placeholder ide <img>, ovo osigurava da se pravilno skalira */
+.placeholder img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: cover; 
+    display: block;
 }
 
 /* Manje ekrane dodatno prilagodi */
@@ -287,23 +466,94 @@ body {
     .navbar {
         padding: 12px 16px;
     }
-}
-.page {
-    background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 100%);
-    min-height: 100vh;
+    .page {
+        padding: 40px 20px;
+    }
+    .page h1 {
+        font-size: 2rem;
+    }
 }
 
 footer {
     background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
-    padding: 40px;
-    text-align: center;
-    border-top: 1px solid rgba(0, 212, 255, 0.1);
+    padding: 60px 60px 40px;
+    border-top: 1px solid rgba(0, 212, 255, 0.15);
     color: #b0b8d4;
-    font-size: 0.95rem;
-    margin-top: 60px;
 }
 
-footer p {
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h4 {
+    color: #00d4ff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section a {
+    color: #b0b8d4;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.footer-section a:hover {
+    color: #00d4ff;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(0, 212, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-bottom p {
     margin: 0;
     font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 16px;
+}
+
+.social-links a {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 153, 255, 0.2));
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.social-links a:hover {
+    background: linear-gradient(135deg, #00d4ff, #0099ff);
+    border-color: #00d4ff;
 }
